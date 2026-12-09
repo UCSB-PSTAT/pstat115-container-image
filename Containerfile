@@ -11,9 +11,9 @@ RUN apt-get update && \
 RUN mamba install -y -c conda-forge cmdstan && \
     chown -Rf jovyan /opt/conda/bin/cmdstan
 
-RUN R -e "install.packages(c('tidyverse','tidybayes', 'rstan', 'shinystan', 'loo', 'coda', 'HDInterval', 'testthat', 'MASS', 'palmerpenguins', 'packrat', 'rsconnect', 'tidytext'), repos = 'https://cloud.r-project.org/', Ncpus = parallel::detectCores())"
+RUN R -e "install.packages(c('tidyverse','tidybayes', 'shinystan', 'loo', 'coda', 'HDInterval', 'testthat', 'MASS', 'palmerpenguins', 'packrat', 'rsconnect', 'tidytext'), repos = 'https://cloud.r-project.org/', Ncpus = parallel::detectCores())"
 
-RUN R -e "install.packages(c('cmdstanr', 'rstan', 'StanHeaders'), repos = 'https://mc-stan.org/r-packages/', Ncpus = parallel::detectCores())"
+RUN R -e "install.packages(c('cmdstanr', 'rstan', 'StanHeaders'), repos = c('https://stan-dev.r-universe.dev', 'https://cloud.r-project.org'), Ncpus = parallel::detectCores())"
 
 ENV TZ PST
 
